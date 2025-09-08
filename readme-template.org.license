@@ -1,0 +1,33 @@
+
+SPDX-FileCopyrightText: © flandrew <https://flandrew.srht.site/listful>
+SPDX-License-Identifier: GPL-3.0-or-later
+
+
+NOTICE
+
+This file includes usage examples. These examples illustrate usage of Emacs
+Lisp functions provided by the Emacs package of which this file is part.
+
+These functions perform lookups in XML data files ("Data Files") that are
+distributed by the Unicode Consortium's Common Locale Data Repository (CLDR).
+These XML data files are NOT themselves distributed with this Emacs package.
+
+The outputs of these lookup functions (i.e. the result of their evaluation)
+appear in usage examples as text strings. These strings are therefore small,
+selective extractions from those XML data files, of whose contents they
+represent but a tiny fraction.
+
+It's unclear whether this collection of examples' outputs could in itself be
+construed as some sort of partial distribution of CLDR's "Data Files". If
+not, then no further copyright or license applies. If, however, these outputs
+do indeed constitute a partial distribution of CLDR's "Data Files", then the
+copyright and license information applicable to the collection of examples'
+outputs — i.e. applicable only to the examples' evaluation results, which
+typically appear after evaluation arrows ("=>") — should be the following:
+
+SPDX-FileCopyrightText: © 1991-2023 Unicode, Inc.
+SPDX-License-Identifier: Unicode-3.0
+
+
+In case more information becomes available that sheds light on this matter,
+the package's author may modify or remove this notice.
