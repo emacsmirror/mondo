@@ -5,11 +5,11 @@
 ;;---------------------------------------------------------------------------
 ;; Author:    flandrew
 ;; Created:   2025-05-25
-;; Updated:   2025-09-08
+;; Updated:   2025-11-22
 ;; Keywords:  extensions, lisp
 ;; Homepage:  <https://flandrew.srht.site/listful/software.html>
 ;;---------------------------------------------------------------------------
-;; Package-Version:  0.2.0
+;; Package-Version:  0.2.0.1-git
 ;; Package-Requires: ((emacs "25.1") (xht "2.0") (dash "2.14"))
 ;;---------------------------------------------------------------------------
 
@@ -710,16 +710,11 @@ This argument has no effect if HEADING is nil or not found."
                     (widen)  (goto-char (point-max))
                     (re-search-backward hrx nil t 1))))))
     (when pos
-      (widen)  (goto-char pos)
-      (if (and narrow (fboundp 'org-narrow-to-subtree))
-          (org-narrow-to-subtree)
-        (recenter-top-bottom 1))
-      (when (fboundp 'outline-show-subtree)
-        (outline-show-subtree))
-      (when (fboundp 'org-flag-drawer)
-        (save-excursion
-          (forward-line 1)
-          (org-flag-drawer t))))))
+      (widen)  (goto-char pos)  (recenter-top-bottom 1)
+      (and (fboundp 'org-narrow-to-subtree) narrow (org-narrow-to-subtree))
+      (and (fboundp 'outline-show-subtree)         (outline-show-subtree))
+      (and (fboundp 'org-flag-drawer) (save-excursion (forward-line 1)
+                                                      (org-flag-drawer t))))))
 
 
 ;;;; Wrapping up
