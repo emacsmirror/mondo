@@ -672,7 +672,7 @@ are the four constituent countries of the United Kingdom."
 
   ;;;;; We could also do the above like this
   (->> (mondo-subdiv-ht 'en)
-       (h--sel  (string= "sg" (substring key 0 2)))
+       (h--sel  (string= "sg" (substring key 0 2)))  ; or use s.el — see below
        (h--hmap (h-as-symbol key)
                 (format "%s — %s"
                         (mondo-subdiv 'zh key)
@@ -685,7 +685,7 @@ are the four constituent countries of the United Kingdom."
 
   ;;;;; Yet another way — and let's now add a third language
   (->> (mondo-subdiv-ht 'en)
-       (h--sel  (string= "sg" (substring key 0 2)))
+       (h--sel  (s-prefix? "sg" key))
        (h--hmap (h-as-symbol key)
                 (--tree-mapreduce (mondo-subdiv it key)
                                   (concat it " · " acc) '(zh en fr))))
@@ -697,7 +697,7 @@ are the four constituent countries of the United Kingdom."
 
   ;;;;; But what if you wanted to output (only) those values, as a string?
   (-as-> (mondo-subdiv-ht 'en) htbl
-         (h--sel (string= "sg" (substring key 0 2)) htbl)
+         (h--sel (s-prefix? "sg" key) htbl)
          (with-output-to-string
            (h--each htbl
              (princ (--tree-mapreduce (mondo-subdiv it key)
